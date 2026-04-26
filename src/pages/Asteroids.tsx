@@ -205,8 +205,8 @@ export default function Asteroids() {
                     target="_blank"
                     rel="noreferrer"
                     variant="caption"
-                    color="primary.main"
                     sx={{
+                      color: "white",
                       textDecoration: "none",
                       "&:hover": { textDecoration: "underline" },
                     }}
