@@ -69,3 +69,66 @@ export interface InterplanetaryShock {
 export interface Instrument {
   displayName: string;
 }
+
+// ─────────────────────────────────────────────────────────────────────────────
+// ADD THESE TO src/types/spaceWeather.ts
+// ─────────────────────────────────────────────────────────────────────────────
+
+// ── Asteroid diameter in one unit ────────────────────────────────────────────
+export interface DiameterRange {
+  estimated_diameter_min: number;
+  estimated_diameter_max: number;
+}
+
+// ── All unit variants for estimated diameter ─────────────────────────────────
+export interface EstimatedDiameter {
+  kilometers: DiameterRange;
+  meters: DiameterRange;
+  miles: DiameterRange;
+  feet: DiameterRange;
+}
+
+// ── Velocity & distance for a single close approach ──────────────────────────
+export interface RelativeVelocity {
+  kilometers_per_second: string; // NASA returns these as strings, not numbers
+  kilometers_per_hour: string;
+  miles_per_hour: string;
+}
+
+export interface MissDistance {
+  astronomical: string;
+  lunar: string;
+  kilometers: string;
+  miles: string;
+}
+
+// ── One close approach event ──────────────────────────────────────────────────
+export interface CloseApproachData {
+  close_approach_date: string; // "2015-09-08"
+  close_approach_date_full: string; // "2015-Sep-08 20:28"
+  epoch_date_close_approach: number; // Unix timestamp in ms
+  relative_velocity: RelativeVelocity;
+  miss_distance: MissDistance;
+  orbiting_body: string; // "Earth", "Mars", etc.
+}
+
+// ── One Near-Earth Object ─────────────────────────────────────────────────────
+export interface NearEarthObject {
+  id: string;
+  neo_reference_id: string;
+  name: string;
+  nasa_jpl_url: string;
+  absolute_magnitude_h: number;
+  estimated_diameter: EstimatedDiameter;
+  is_potentially_hazardous_asteroid: boolean;
+  close_approach_data: CloseApproachData[];
+  is_sentry_object: boolean;
+}
+
+// ── Top-level NeoWs feed response ─────────────────────────────────────────────
+// near_earth_objects is a dictionary: { "2015-09-07": [...], "2015-09-08": [...] }
+// Record<string, NearEarthObject[]> types a plain object with string keys.
+export interface NeoWsFeedResponse {
+  element_count: number;
+  near_earth_objects: Record<string, NearEarthObject[]>;
+}

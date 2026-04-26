@@ -13,6 +13,7 @@ import WbSunnyIcon from "@mui/icons-material/WbSunny";
 import ThunderstormIcon from "@mui/icons-material/Thunderstorm";
 import { ROUTES } from "../routes";
 import type { AppRoute } from "../routes";
+import RocketLaunchIcon from "@mui/icons-material/RocketLaunch";
 
 // ReactNode = anything React can render: JSX, string, number, null…
 interface Section {
@@ -37,6 +38,12 @@ const SECTIONS: Section[] = [
     icon: <ThunderstormIcon />,
     path: ROUTES.GEOMAGNETIC,
     desc: "Storm data loaded through the reusable useFetch<T> hook.",
+  },
+  {
+    title: "Near-Earth Asteroids",
+    icon: <RocketLaunchIcon />,
+    path: ROUTES.ASTEROIDS,
+    desc: "NeoWs feed — close approaches, sizes, and hazard status.",
   },
 ];
 

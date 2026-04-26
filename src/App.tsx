@@ -7,6 +7,7 @@ import Home from "./pages/Home";
 import SolarFlares from "./pages/SolarFlares";
 import Geomagnetic from "./pages/Geomagnetic";
 import InterplanetaryShock from "./pages/InterplanetaryShock";
+import Asteroids from "./pages/Asteroids";
 import Settings from "./pages/Settings";
 
 export default function App() {
@@ -25,6 +26,7 @@ export default function App() {
               path={ROUTES.INTERPLANETARYSHOCK}
               element={<InterplanetaryShock />}
             />
+            <Route path={ROUTES.ASTEROIDS} element={<Asteroids />} />
             <Route path={ROUTES.SETTINGS} element={<Settings />} />
           </Routes>
         </Box>

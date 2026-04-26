@@ -15,6 +15,7 @@ const NAV_ITEMS: NavItem[] = [
   { label: "Solar Flares", to: ROUTES.SOLAR_FLARES },
   { label: "Geomagnetic", to: ROUTES.GEOMAGNETIC },
   { label: "IPS Events", to: ROUTES.INTERPLANETARYSHOCK },
+  { label: "Asteroids", to: ROUTES.ASTEROIDS },
   { label: "Settings", to: ROUTES.SETTINGS },
 ];
 
@@ -24,7 +25,7 @@ export default function NavBar() {
       <Toolbar>
         <RocketLaunchIcon sx={{ mr: 1, color: "primary.main" }} />
         <Typography variant="h6" sx={{ flexGrow: 1, fontWeight: "bold" }}>
-          Space Weather
+          Space Weather & Events
         </Typography>
 
         <Box sx={{ display: "flex", gap: 1 }}>

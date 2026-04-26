@@ -11,6 +11,7 @@ export const ROUTES = {
   GEOMAGNETIC: "/geomagnetic" as const,
   INTERPLANETARYSHOCK: "/interplanetary-shock" as const,
   SETTINGS: "/settings" as const,
+  ASTEROIDS: "/asteroids" as const,
 };
 
 // Derives the union type: '/' | '/solar-flares' | '/geomagnetic' | '/settings'
